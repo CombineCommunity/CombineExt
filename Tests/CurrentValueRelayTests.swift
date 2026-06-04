@@ -336,8 +336,8 @@ class CurrentValueRelayTests: XCTestCase {
     func testConcurrentAccessToCurrentValueRelaySubscriptions() throws {
         nonisolated(unsafe) let relay = try XCTUnwrap(relay)
 
-        DispatchQueue.concurrentPerform(iterations: 1_000) { _ in
-            let _ = relay.sink { _ in }
+        DispatchQueue.concurrentPerform(iterations: 1000) { _ in
+            _ = relay.sink { _ in }
         }
     }
 }
