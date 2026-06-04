@@ -332,5 +332,13 @@ class CurrentValueRelayTests: XCTestCase {
         XCTAssertTrue(StoredObject2.storedObjectReleased)
         XCTAssertNil(container)
     }
+
+    func testConcurrentAccessToCurrentValueRelaySubscriptions() throws {
+        nonisolated(unsafe) let relay = try XCTUnwrap(relay)
+
+        DispatchQueue.concurrentPerform(iterations: 1000) { _ in
+            _ = relay.sink { _ in }
+        }
+    }
 }
 #endif
